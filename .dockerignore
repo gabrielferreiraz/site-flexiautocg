@@ -1,0 +1,9 @@
+node_modules
+dist
+screenshots
+auditoria-*
+*.zip
+.git
+.env*
+NOTAS-INTERNAS.md
+PESQUISA-*.md
