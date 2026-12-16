@@ -1,0 +1,10 @@
+node_modules/
+dist/
+screenshots/
+*.zip
+.env*
+
+# Documentos internos
+NOTAS-INTERNAS.md
+PESQUISA-*.md
+auditoria-*/

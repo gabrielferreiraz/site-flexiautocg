@@ -1,0 +1,57 @@
+/* Título com acabamento laminado. headline.js monta as linhas e alterna as frases. */
+.laminated{display:grid;justify-items:start;position:relative}
+.stable-title{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.phrase{grid-area:1/1;visibility:hidden}
+.phrase:is(.on,.off){visibility:visible}
+.phrase .line{display:block;white-space:nowrap}
+
+/* A folga em volta evita cortar acentos, cedilha e a última letra. */
+.foil{
+  --shine:#ffb27c;
+  --metal:linear-gradient(176deg,#fff 18%,#dfe5f5 47%,#b9c5e2 55%,#fff 63%,#e9eefb 92%);
+  display:inline-block;padding:.06em .1em .17em .03em;margin:-.06em -.1em -.17em -.03em;
+  color:transparent;-webkit-text-fill-color:transparent;
+  background-image:linear-gradient(105deg,transparent 42%,var(--shine) 49%,var(--shine) 51%,transparent 58%),var(--metal);
+  background-size:300% 100%,100% 100%;background-position:100% 0,0 0;background-repeat:no-repeat;
+  -webkit-background-clip:text;background-clip:text
+}
+em .foil{--shine:#fff6ea;--metal:linear-gradient(176deg,#ff9a55 16%,#ff7a2c 42%,#ff5f0c 54%,#ffa566 63%,#ff6818 90%)}
+.foil::selection{color:white;-webkit-text-fill-color:white;background:#137de1}
+
+@media (prefers-reduced-motion:no-preference){
+@keyframes line-in{from{opacity:0;translate:0 .55em;filter:blur(8px)}}
+@keyframes line-out{to{opacity:0;translate:0 -.4em;filter:blur(6px)}}
+@keyframes gleam{from{background-position:100% 0,0 0}to{background-position:0 0,0 0}}
+.phrase.on .line{animation:line-in .75s .22s cubic-bezier(.22,.8,.24,1) backwards}
+.phrase.on em.line{animation-delay:.34s}
+.phrase.first .line{animation:none}
+.phrase.off .line{animation:line-out .34s ease-in both}
+.phrase.off em.line{animation-delay:.05s}
+.phrase.on .foil{animation:gleam 1.7s .75s cubic-bezier(.45,.05,.35,1) both}
+.phrase.on em .foil{animation-delay:.95s}
+}
+@media (forced-colors:active){.foil{background:none;color:CanvasText;-webkit-text-fill-color:currentColor}}
+@media print{.foil{background:none;color:#080f39;-webkit-text-fill-color:currentColor}}
+
+/* A imagem acompanha a frase. A cotação fica fora da transição. */
+.hero .scene{opacity:0}
+.hero .scene.active{opacity:1}
+.hero .scene-moto{object-position:62% 30%}
+.markers{position:absolute;right:0;bottom:26px;display:flex;gap:6px}
+.markers span{width:16px;height:2px;border-radius:2px;background:#ffffff59}
+.markers span.on{width:30px;background:white}
+@media(prefers-reduced-motion:no-preference){
+  .hero .scene{transition:opacity .75s ease-in-out}
+  .markers span{transition:width .5s ease,background .5s ease}
+}
+@media(min-width:741px){
+  .hero .scene-moto{height:min(49vw,calc(100% - 65px));top:0;transform:none;mask-image:linear-gradient(#000 90%,transparent)}
+}
+@media(max-width:740px){
+  .hero#cotacao .wrap{padding-block:21px calc(68vw + 34px)}
+  .hero .scene,.hero#cotacao:after{height:78vw;bottom:34px}
+  .hero .scene{mask-image:linear-gradient(#000 83%,transparent);object-position:97%}
+  .hero .scene-moto{height:66vw;object-position:99%;bottom:50px;mask-image:linear-gradient(transparent,#000 10%,#000 91%,transparent)}
+  .markers{right:50%;bottom:16px;transform:translateX(50%)}
+}
+@media print{.markers{display:none}}

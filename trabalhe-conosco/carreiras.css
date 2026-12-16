@@ -1,0 +1,62 @@
+﻿.careers-hero{isolation:isolate;position:relative;background:#07122c;color:white}
+.team-photo,.careers-hero:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:72% top}
+.careers-hero:after{content:"";z-index:-1;background:linear-gradient(90deg,#07122ce6 0%,#07122cac 35%,transparent 65%)}
+.careers-hero .wrap{min-height:clamp(465px,37vw,740px);padding-block:60px;display:flex;align-items:start;justify-content:center;flex-direction:column}
+.careers-hero .tag{color:white}
+.careers-hero h1{font-size:clamp(54px,5.4vw,94px);margin:20px 0}
+.careers-hero p{max-width:min(25em,44vw);font-size:clamp(17px,1.35vw,21px);color:#f4f6ff;margin-bottom:30px;text-wrap:pretty}
+.contact-grid{display:grid;grid-template-columns: 4fr 5fr;gap:8vw;padding-block:clamp(58px,6vw,108px);align-items:start}
+.intro{padding-top:22px}
+.intro p{max-width:29em;color:#475570;font-size:17px;line-height:1.7}
+.guidance{display:flex;align-items:flex-start;gap:12px;padding-top:22px;border-top:1px solid #dce0ea;margin-top:26px}
+.guidance p{font-size:15px}
+.guidance svg{color:#c84400;margin-top:2px}
+#interesse{width:100%;display:flex;flex-direction:column;gap:0;background:white;border:1px solid #dee4ef;box-shadow:0 14px 45px #0920510c;border-radius:22px;padding:clamp(24px,3vw,46px)}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+legend{padding:0;font-size:20px;font-weight:800;letter-spacing:-.03em;margin-bottom:16px}
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.areas label{position:relative;display:flex;align-items:center;gap:10px;cursor:pointer;min-height:54px;border-radius:11px;border:1px solid #cfdaeb;padding:12px 15px;font-size:15px}
+.areas label:hover{border-color:#879bbf}
+.areas label:has(:checked){color:#9b3500;border-color:#f46117;background:#fff3ea;box-shadow:inset 0 0 0 1px #f46117}
+.areas label:has(:focus-visible){outline:3px solid #1479ef;outline-offset:2px}
+.areas input[type=radio]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.areas svg{color:#c44608}
+#interesse small{display:block;margin-top:12px;font-size:13px;line-height:1.5;color:#53617a}
+#interesse>label,#outra{margin-top:20px;font-size:15px}
+#interesse>label span{color:#53617a;font-size:14px;font-weight:550}
+#interesse input[type=text],textarea{display:block;width:100%;margin-top:7px;padding:13px 14px;border:1px solid #bcc9dd;border-radius:10px;resize:vertical;background:white;font:500 16px/1.45 'Manrope Variable',sans-serif;color:var(--navy)}
+textarea::placeholder{color:#626b7f}
+textarea:focus{outline:3px solid var(--orange);outline-offset:1px}
+#interesse button{margin-top:22px;gap:12px;padding:16px 12px}
+#interesse>small{text-align:center}
+@media(max-width:1100px){
+.contact-grid{gap:4vw;grid-template-columns: 4fr 6fr}
+.intro h2{font-size:clamp(30px,3.6vw,38px)}
+.areas label{font-size:14px;padding:10px;gap:7px}
+.areas svg{width:18px}
+.careers-hero h1{font-size:5.8vw}
+}
+@media(max-width:740px){
+:root{scroll-padding-bottom:0}
+footer{padding-bottom:0}
+.careers-hero .wrap{padding:60vw 0 36px;min-height:0}
+.team-photo,.careers-hero:after{height:72vw;object-position:91% top}
+.careers-hero:after{background:linear-gradient(transparent 44%,#07122cc9 79%,#07122c 100%)}
+.careers-hero h1{font-size:clamp(42px,10.5vw,66px);margin:13px 0 16px}
+.careers-hero p{max-width:29em;font-size:16px;margin-bottom:23px}
+.careers-hero .cta{padding:14px 18px;font-size:15px}
+.contact-grid{display:block;padding-block:38px}
+.intro{padding-top:0}
+.intro br{display:none}
+.intro h2{margin:10px 0 16px;font-size:32px}
+.intro p{font-size:16px;max-width:none}
+.guidance{margin-top:17px;padding-top:16px;gap:9px}
+.guidance p{font-size:14px}
+#interesse{padding:26px 0 0;box-shadow:none;border:0}
+#interesse button{font-size:15px;gap:8px}
+}
+@media(max-width:380px){
+.areas{gap:7px}
+.areas label{font-size:13px;gap:5px;padding:8px 5px}
+#interesse button svg{display:none}
+}
