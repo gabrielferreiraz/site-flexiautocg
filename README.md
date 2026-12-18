@@ -32,7 +32,7 @@ Em serviços como Vercel, Netlify ou Cloudflare Pages, use `npm run build` como 
 | O quê | Arquivo |
 | --- | --- |
 | Textos da página inicial | `index.html` |
-| Frases e fotos da abertura | `index.html` e `headline.js` |
+| Título fixo e fotos da abertura | `index.html` e `headline.js` |
 | Formulário e mensagens do WhatsApp | `main.js` |
 | Dados para buscadores e assistentes de IA | `seo.js` |
 | Animações | `motion.js` e `motion.css` |

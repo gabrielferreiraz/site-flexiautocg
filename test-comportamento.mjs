@@ -31,38 +31,29 @@ async function check(name, run, options = {}) {
 const jump = (page, selector, block = 'center') => page.evaluate(([selector, block]) => {
   document.querySelector(selector).scrollIntoView({block,behavior:'instant'})
 }, [selector, block])
-const visiblePhrases = page => page.locator('.phrase').evaluateAll(items =>
-  items.filter(item => getComputedStyle(item).visibility === 'visible').map(item => item.textContent))
+const activePhoto = page => page.locator('.scene.active').getAttribute('src')
 const frames = page => page.waitForTimeout(300)
 
 try {
-  await check('título sempre tem nome acessível', async page => {
-    const seen = new Set()
-    for (let i = 0; i < 5; i++) {
-      assert.equal(await page.getByRole('heading',{level:1,name:'Proteção para carros e motos.',exact:true}).count(),1,'frase ' + i)
-      seen.add(await page.locator('.phrase.on').textContent())
-      const photo = ['carro-e-moto','polo','moto','cidade'][i % 4]
-      assert.equal(await page.locator('.scene.active').getAttribute('src'),'/' + photo + '.webp')
+  await check('só as fotos mudam na abertura', async page => {
+    const heading = page.getByRole('heading',{level:1,name:'Proteja seu carro ou sua moto.',exact:true})
+    assert.equal(await page.locator('.copy .tag').count(),0)
+    const copy = await page.locator('.copy').innerHTML()
+    for (const photo of ['carro-e-moto','polo','moto','cidade','carro-e-moto']) {
+      assert(await heading.isVisible())
+      assert.equal(await page.locator('.copy').innerHTML(),copy)
+      assert.equal(await page.getAttribute('#modelo','placeholder'),'Ex. Onix ou CG 160')
+      assert.equal(await activePhoto(page),'/' + photo + '.webp')
       assert.equal(await page.locator('.markers .on').count(),1)
       await page.clock.runFor(5300)
     }
-    assert.equal(seen.size,4)
   })
-  await check('escolher o veículo mostra a foto dele', async page => {
-    const photo = () => page.locator('.scene.active').getAttribute('src')
+  await check('traços só indicam a foto, sem controle de pausa', async page => {
     assert.equal(await page.locator('.hero button:not(.primary,.terms)').count(),0)
-    await page.check('[value=moto]')
-    assert.equal(await photo(),'/moto.webp')
-    await page.clock.runFor(11000)
-    assert.equal(await photo(),'/moto.webp')
-    await page.check('[value=carro]')
-    assert.equal(await photo(),'/polo.webp')
-    await page.evaluate(() => document.activeElement.blur())
-    await page.clock.runFor(5400)
-    assert.equal(await photo(),'/moto.webp')
+    assert.equal(await page.getAttribute('.markers','aria-hidden'),'true')
   })
   await check('troca preserva a cotação e aguarda o preenchimento', async page => {
-    await page.check('[value=moto]')
+    await page.clock.runFor(10600)
     await page.fill('#modelo','CG 160')
     await page.fill('#ano','2024')
     const formPosition = () => page.locator('form').evaluate(element => {
@@ -78,19 +69,21 @@ try {
     assert.equal(await page.locator('.scene.active').getAttribute('src'),'/cidade.webp')
     assert.deepEqual(await formPosition(), before)
     await page.click('.primary')
-    assert.match(decodeURIComponent(await page.evaluate(() => window.testUrl)),/minha moto CG 160, ano 2024/)
+    assert.match(decodeURIComponent(await page.evaluate(() => window.testUrl)),/meu veículo CG 160, ano 2024/)
   })
-  await check('reduzir movimento no meio da troca volta à primeira frase', async page => {
+  await check('reduzir movimento volta à primeira foto e suspende o carrossel', async page => {
     await page.clock.runFor(5300)
+    assert.equal(await activePhoto(page),'/polo.webp')
     await page.emulateMedia({reducedMotion:'reduce'})
     await frames(page)
-    assert.deepEqual(await visiblePhrases(page),['Proteção para carros e motos.'])
+    assert.equal(await activePhoto(page),'/carro-e-moto.webp')
+    assert(await page.isHidden('.markers'))
     await page.clock.runFor(11000)
-    assert.deepEqual(await visiblePhrases(page),['Proteção para carros e motos.'])
+    assert.equal(await activePhoto(page),'/carro-e-moto.webp')
     await page.emulateMedia({reducedMotion:'no-preference'})
     await frames(page)
     await page.clock.runFor(5300)
-    assert.notEqual(await page.locator('.phrase.on').textContent(),'Proteção para carros e motos.')
+    assert.equal(await activePhoto(page),'/polo.webp')
   })
   await check('ano inválido é avisado em todos os botões de cotação', async page => {
     for (const contact of ['beneficio','passos','valor','final','barra']) {

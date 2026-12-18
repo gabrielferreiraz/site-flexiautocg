@@ -1,7 +1,7 @@
 ﻿import {track} from './shared.js'
 import {
-  createIcons, ArrowRight, ArrowUpRight, MapPin, Headset, Menu, X,
-  ShieldCheck, Flame, UsersRound, CarFront, Car, Motorbike, Info, MessageCircle, Navigation
+  createIcons, ArrowRight, ArrowUpRight, Headset, Menu, X,
+  ShieldCheck, Flame, UsersRound, CarFront, Info, MessageCircle, Navigation
 } from 'lucide'
 
 const $ = selector => document.querySelector(selector)
@@ -9,8 +9,8 @@ const all = selector => [...document.querySelectorAll(selector)]
 
 $('#ajuda .stores').replaceWith($('#aplicativo .stores').cloneNode(true))
 createIcons({icons: {
-  ArrowRight, ArrowUpRight, MapPin, Headset, Menu, X, ShieldCheck,
-  Flame, UsersRound, CarFront, Car, Motorbike, Info, MessageCircle, Navigation
+  ArrowRight, ArrowUpRight, Headset, Menu, X, ShieldCheck,
+  Flame, UsersRound, CarFront, Info, MessageCircle, Navigation
 }})
 
 const links = all('nav a[href^="#"]')
@@ -45,33 +45,16 @@ highlightSection()
 const form = $('form')
 const model = $('#modelo')
 const year = $('#ano')
-const types = form.elements.tipo
-const examples = {carro: 'Ex. Chevrolet Onix', moto: 'Ex. Honda CG 160'}
-const drafts = new Map()
-let activeType = types.value
-function updateVehicle() {
-  if (activeType && activeType !== types.value) {
-    drafts.set(activeType, [model.value, year.value])
-    const previous = drafts.get(types.value)
-    model.value = previous?.[0] ?? ''
-    year.value = previous?.[1] ?? ''
-  }
-  activeType = types.value
-  model.placeholder = examples[activeType] ?? 'Ex. Onix ou CG 160'
-  validateYear()
-}
-$('.vehicle-type').addEventListener('change', updateVehicle)
-window.addEventListener('pageshow', updateVehicle)
+window.addEventListener('pageshow', validateYear)
 const benefitLink = $('.explanation a')
 // Destino usado pelo botão de conversa do perfil comercial da unidade.
 const whatsapp = form.action
 function buildQuote(topic = '', question = '') {
   const description = model.value.trim()
   const date = year.value
-  if (!types.value && !description && !date && !topic && !question) return whatsapp + '?text=' + encodeURIComponent(form.elements.text.value)
-  const vehicle = {moto:'minha moto', carro:'meu carro'}[types.value] || 'meu veículo'
+  if (!description && !date && !topic && !question) return whatsapp + '?text=' + encodeURIComponent(form.elements.text.value)
   const followUp = question || (topic ? 'Quero saber as condições para ' + topic.toLowerCase() + '.' : 'Quais são os benefícios e valores?')
-  const message = 'Olá, FlexiAuto CG! Quero uma cotação de proteção veicular para ' + vehicle +
+  const message = 'Olá, FlexiAuto CG! Quero uma cotação de proteção veicular para meu veículo' +
     (description ? ' ' + description : '') +
     (date ? ', ano ' + date : '') + '. ' + followUp
   return whatsapp + '?text=' + encodeURIComponent(message)

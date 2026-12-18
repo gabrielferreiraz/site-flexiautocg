@@ -24,8 +24,7 @@
 
 /* No celular a foto fica numa faixa: cresce só para o lado que o recorte esconde. */
 @media(max-width:740px){
-.scene{transform-origin:top}
-.team-photo{transform-origin:bottom}
+.scene,.team-photo{transform-origin:bottom}
 }
 
 /* A foto acompanha a rolagem mais devagar que o texto */
